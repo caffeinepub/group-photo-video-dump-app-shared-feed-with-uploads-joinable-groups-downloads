@@ -1,2 +1,3 @@
-# group-photo-video-dump-app-shared-feed-with-uploads-joinable-groups-downloads
-Exported from Caffeine project: Group photo &amp; video dump app (shared feed with uploads, joinable groups, downloads)
+## Group photo &amp; video dump app (shared feed with uploads, joinable groups, downloads)
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

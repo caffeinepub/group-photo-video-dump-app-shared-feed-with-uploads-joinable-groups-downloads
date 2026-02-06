@@ -1,0 +1,270 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Group photo & video dump app (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add Internet Identity sign-in/out UI, show authenticated user state, and gate all group/media UI behind authentication.",
+      "acceptanceCriteria": [
+        "When signed out, the app prompts the user to sign in with Internet Identity before they can create/join groups or upload/view media.",
+        "When signed in, the UI clearly indicates the authenticated state (e.g., shows the user’s principal or a short form)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell that reads auth state via the authorization component’s Internet Identity hook, gates authenticated routes/screens, and shows signed-in vs signed-out state (prefer showing the authorization component’s user profile name; fall back to a shortened principal). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a login/logout button using the authorization component’s recommended Internet Identity flow; on logout, clear cached queries (React Query) and any in-memory app state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Implement first-login profile setup (ask for a display name) using the authorization component guidance for getCallerUserProfile/saveCallerUserProfile; avoid modal flash by respecting actor loading and isFetched patterns. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUser.ts",
+          "operation": "create",
+          "description": "Create a hook that combines useInternetIdentity + backend getCallerUserProfile/getCallerUserRole to expose: isAuthenticated, principal string, displayName, and loading states for gating UI. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Provide UI flows to create a group, show a join code/link, join an existing group by code, and only allow navigating to member groups.",
+      "acceptanceCriteria": [
+        "A signed-in user can create a group by providing a group name.",
+        "A created group provides a join code (or shareable code string) that another signed-in user can enter to join.",
+        "Users can only access groups they are members of (non-members cannot load the group feed via the UI; backend enforces membership checks)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/GroupsPage.tsx",
+          "operation": "create",
+          "description": "Create the My Groups page that lists groups from backend getUserGroups, provides a Create Group form (createGroup) and Join Group form (joinGroup using group id + join code inputs), and prevents access when signed out (show sign-in prompt). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupFeedPage.tsx",
+          "operation": "create",
+          "description": "Create the Group details/feed page that loads group info (getGroup) and media (getGroupMedia) for a group id; if group load fails due to authorization, show a clear English access message and a navigation action back to My Groups. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGroups.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for group operations: list user groups, create group, join group, and fetch group details; ensure queries are enabled only when authenticated to avoid showing restricted data while signed out. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement group media upload UI for photos/videos with type validation and upload via ExternalBlob, capturing metadata in the UI state.",
+      "acceptanceCriteria": [
+        "The upload UI accepts common image/video types (at minimum: image/jpeg, image/png, video/mp4).",
+        "The backend persists uploaded media bytes and associated metadata to the correct group.",
+        "If an unsupported file type is selected, the UI blocks the upload with a clear English error message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Media/UploadPanel.tsx",
+          "operation": "create",
+          "description": "Add an upload panel for a group: file picker, allowed-type validation (image/jpeg, image/png, video/mp4), size check (aligned with documented limit), and submit that calls backend uploadMedia with blob-storage ExternalBlob (fromBytes + optional withUploadProgress). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useMedia.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for media: list group media, upload media mutation, and (optionally) refetch/invalidate feed after upload completes; ensure calls require authentication and surface errors for the UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupFeedPage.tsx",
+          "operation": "modify",
+          "description": "Wire UploadPanel into the group feed page and refresh the feed upon successful upload; ensure unsupported types are blocked client-side with a clear English message. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build a shared group feed UI showing newest-first media with inline image/video viewing and uploader/date metadata.",
+      "acceptanceCriteria": [
+        "Opening a group shows a feed of media items ordered newest-first.",
+        "Images render in the feed (thumbnail or scaled view) and can be opened to view larger.",
+        "Videos render with a playable control (or open to a dedicated viewer) and play successfully after fetch.",
+        "The feed shows at least: uploader and upload date/time in English-readable format."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Media/MediaFeed.tsx",
+          "operation": "create",
+          "description": "Implement the group media feed list: sort newest-first by uploadTime, render images (thumbnail/scaled) and videos (playable control) using blob-storage ExternalBlob.getDirectURL for inline viewing, and show uploader + English-formatted date/time. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Media/MediaViewerDialog.tsx",
+          "operation": "create",
+          "description": "Add a simple viewer (dialog/modal) to open an image larger and/or play a video in a focused view from the feed selection. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupFeedPage.tsx",
+          "operation": "modify",
+          "description": "Use MediaFeed in the group page and ensure signed-out users cannot see any feed content (show sign-in prompt instead). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/format.ts",
+          "operation": "create",
+          "description": "Add helpers to format upload timestamps to English-readable date/time and to shorten principals for display when no profile name is available."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add per-item download control that downloads original bytes with correct filename and content type for group members.",
+      "acceptanceCriteria": [
+        "Each feed item includes a Download control.",
+        "Downloading returns the original file with a reasonable filename (stored filename or fallback) and correct content type.",
+        "Only group members can download media; backend enforces authorization."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Media/MediaCard.tsx",
+          "operation": "create",
+          "description": "Create a media item card used by the feed that includes a Download control and calls backend getMediaBlob to retrieve bytes and trigger a browser download with the returned filename/content type; show a clear English error if unauthorized or failed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Media/MediaFeed.tsx",
+          "operation": "modify",
+          "description": "Render each item using MediaCard so download is available for every media entry. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/download.ts",
+          "operation": "create",
+          "description": "Add a utility to create a Blob from bytes, set the correct MIME type, and trigger a download with a provided filename (fallback to a safe default)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement landing/sign-in, groups list, and group feed pages with basic navigation and English-only UI copy.",
+      "acceptanceCriteria": [
+        "Users can navigate from landing to a groups list after signing in.",
+        "Users can enter a group and return to groups list.",
+        "All visible UI strings are in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add minimal routing/navigation between: Landing/Sign-in, My Groups, and Group Feed (e.g., hash-based routing or a lightweight in-app router) and ensure back navigation to groups list is available from a group."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create the landing page that shows the generated logo, a short English description, and the LoginButton; when authenticated, provide a clear call-to-action to go to My Groups. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure English-only UI strings for group creation/joining and navigation into a selected group."
+        },
+        {
+          "path": "frontend/src/pages/GroupFeedPage.tsx",
+          "operation": "modify",
+          "description": "Add an English header/breadcrumb with a button/link to return to My Groups and ensure all labels/messages are English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Surface storage limits and upload errors in the UI with clear English messages; document limits near upload controls.",
+      "acceptanceCriteria": [
+        "Backend rejects uploads that exceed the configured maximum size and returns a structured error.",
+        "Frontend shows a clear English error message when an upload fails (size/type/auth/unknown).",
+        "Limits are documented in the UI near the upload control (English text)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Media/UploadPanel.tsx",
+          "operation": "modify",
+          "description": "Add a clearly visible English note near the upload control documenting practical limits (e.g., maximum file size) and implement client-side size checks; display backend error messages (auth/size/type/unknown) in a user-friendly English form. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/errors.ts",
+          "operation": "create",
+          "description": "Create a small error-normalization helper to map thrown errors into clear English UI messages (e.g., not signed in, not a member, file too large, unsupported type, unexpected error)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply a cohesive warm “shared memories” visual theme (not primarily blue/purple) consistently across all pages.",
+      "acceptanceCriteria": [
+        "The app has a consistent, intentional design system across landing, groups list, and feed.",
+        "The theme is not primarily blue/purple and is applied consistently to buttons, headers, cards, and background."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define a warm, scrapbook-like design system using Tailwind + CSS variables (e.g., warm neutrals, coral/terracotta/amber accents) and apply consistent typography/spacing; avoid default-looking scaffolding and avoid primarily blue/purple styling."
+        },
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Add a shared layout wrapper that applies consistent page structure (header with logo + auth state, content container, background styling) used by Landing, Groups, and Feed pages. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Apply the theme consistently (typography, cards/sections, buttons) using composed shadcn-ui components where applicable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupsPage.tsx",
+          "operation": "modify",
+          "description": "Apply consistent themed components (cards/forms/buttons) using composed shadcn-ui components where applicable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupFeedPage.tsx",
+          "operation": "modify",
+          "description": "Apply consistent themed components (feed grid/list, cards, upload panel styling) using composed shadcn-ui components where applicable. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add required generated images as frontend build assets and use them in the UI (logo + empty state illustration).",
+      "acceptanceCriteria": [
+        "Generated images exist at frontend/public/assets/generated with the exact filenames specified.",
+        "The logo image is visible in the app UI.",
+        "The empty-state illustration is shown when a group feed has zero items."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/logo-scrapbook.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset at the exact required path and filename: frontend/public/assets/generated/logo-scrapbook.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/empty-feed-illustration.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add the generated empty state asset at the exact required path and filename: frontend/public/assets/generated/empty-feed-illustration.dim_1200x800.png."
+        },
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Render the generated logo image (frontend/public/assets/generated/logo-scrapbook.dim_512x512.png) in the header and/or landing area so it is clearly visible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Media/EmptyFeedState.tsx",
+          "operation": "create",
+          "description": "Create an empty-state component that shows the generated illustration (frontend/public/assets/generated/empty-feed-illustration.dim_1200x800.png) plus an English message when a group has zero media items. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupFeedPage.tsx",
+          "operation": "modify",
+          "description": "When the group feed has no items, show EmptyFeedState (including frontend/public/assets/generated/empty-feed-illustration.dim_1200x800.png). Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

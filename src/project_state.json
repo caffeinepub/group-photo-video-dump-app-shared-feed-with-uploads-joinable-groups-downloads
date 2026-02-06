@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a simple group photo/video sharing app for families or friends to upload and view shared memories (e.g., weddings, reunions).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Warm scrapbook-style app logo with a simple camera + heart motif, flat vector look, warm palette (logo-scrapbook.dim_512x512.png)\n- Cozy empty-state illustration of a photo stack and confetti on a neutral background, flat vector look (empty-feed-illustration.dim_1200x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-authentication-with-internet-identity-and-show-the-signed-in-user-state-signed-in-principal-signed-out-in-the-ui-gating-all-group-and-media-actions-behind-sign-in",
+      "title": "Implement authentication with Internet Identity and show the signed-in user state (signed in principal / signed out) in the UI, gating all group and media actions behind sign-in.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-backend-and-ui-support-for-groups-create-a-group-with-name-generate-a-join-code-link-and-join-an-existing-group-using-that-code-restrict-group-visibility-to-members-only",
+      "title": "Add backend and UI support for groups: create a group (with name), generate a join code/link, and join an existing group using that code; restrict group visibility to members only.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-media-upload-photos-and-videos-to-a-group-allow-selecting-a-file-validate-allowed-types-upload-it-to-the-backend-and-store-metadata-uploader-timestamp-filename-content-type-size-group-id",
+      "title": "Implement media upload (photos and videos) to a group: allow selecting a file, validate allowed types, upload it to the backend, and store metadata (uploader, timestamp, filename, content type, size, group id).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-shared-group-feed-ui-that-lists-all-uploaded-media-for-the-group-in-reverse-chronological-order-and-supports-viewing-media-inline-images-shown-as-thumbnails-full-view-videos-playable",
+      "title": "Create a shared group feed UI that lists all uploaded media for the group in reverse-chronological order and supports viewing media inline (images shown as thumbnails/full view; videos playable).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-download-action-for-each-media-item-that-allows-any-group-member-to-download-the-original-file-bytes-with-the-correct-filename-and-content-type",
+      "title": "Add a download action for each media item that allows any group member to download the original file bytes with the correct filename and content type.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-navigation-and-pages-1-landing-sign-in-2-my-groups-list-3-group-details-feed-with-upload-panel-and-ensure-all-user-facing-text-is-in-english",
+      "title": "Add basic navigation and pages: (1) landing/sign-in, (2) my groups list, (3) group details/feed with upload panel, and ensure all user-facing text is in English.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-enforce-practical-backend-limits-and-error-handling-for-media-storage-e-g-maximum-upload-size-and-clear-error-messages-when-limits-are-exceeded-and-surface-those-errors-in-the-ui",
+      "title": "Define and enforce practical backend limits and error handling for media storage (e.g., maximum upload size, and clear error messages when limits are exceeded), and surface those errors in the UI.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-choose-and-apply-a-coherent-visual-theme-for-the-app-distinct-colors-typography-spacing-and-component-styling-appropriate-for-family-friends-shared-memories-and-use-it-consistently-across-all-pages-avoid-default-looking-scaffolding",
+      "title": "Choose and apply a coherent visual theme for the app (distinct colors, typography, spacing, and component styling) appropriate for “family/friends shared memories”, and use it consistently across all pages (avoid default-looking scaffolding).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-generated-static-images-to-the-frontend-as-build-assets-under-frontend-public-assets-generated-and-use-them-in-the-ui-e-g-app-logo-in-header-landing-and-an-empty-state-illustration-when-a-group-has-no-media",
+      "title": "Add the required generated static images to the frontend as build assets under frontend/public/assets/generated and use them in the UI (e.g., app logo in header/landing and an empty-state illustration when a group has no media).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a group photo/video sharing app where members join a group, upload media, and view/download a shared feed of memories.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Group photo & video dump app (shared feed with uploads, joinable groups, downloads)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T20:13:47.850Z",
+  "summary": "Diff implements Internet Identity login flow and adds UI pages for landing, groups, and group feed with upload/feed/viewer components and a warm theme. Backend adds group/media types and access-control mixins, but several required media metadata/limits and explicit signed-in principal display are not evidenced in the shown changes; some extra, unrequested admin-token/access-control initialization and user-profile onboarding were added.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Show the signed-in user state in the UI including the signed-in principal (or short form), and signed-out state.",
+      "reason": "UI shows authentication via a Sign In/Sign Out button and a welcome name, but no principal (or short form of principal) is displayed anywhere in the provided diff summary.",
+      "evidence": [
+        "frontend/src/components/Layout/AppLayout.tsx",
+        "frontend/src/components/Auth/LoginButton.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Store media metadata including uploader, timestamp, filename, content type, size, and group id; and validate allowed types.",
+      "reason": "Frontend validates allowed types, but backend Media/Metadata types shown do not include contentType or size fields, so required metadata persistence is not fully implemented per diff evidence.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/Media/UploadPanel.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Download returns the original file bytes with the correct filename and content type.",
+      "reason": "Frontend download hard-codes content type to 'image/jpeg' for photos and 'video/mp4' for videos, which is incorrect for PNG uploads (allowed by the UI). No per-item content type is shown in media metadata to support correct download typing.",
+      "evidence": [
+        "frontend/src/components/Media/MediaCard.tsx",
+        "frontend/src/components/Media/UploadPanel.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Backend enforces maximum upload size and returns a structured error; frontend surfaces clear errors and documents limits near upload.",
+      "reason": "Frontend documents and enforces a 50MB limit, but backend-side size enforcement and a structured error response are not evidenced in the shown backend diff (only Runtime.trap strings are visible for auth/membership checks).",
+      "evidence": [
+        "frontend/src/components/Media/UploadPanel.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile creation/onboarding modal (collecting and storing a display name)",
+      "reason": "BuildRequest does not ask for user profiles or a profile setup flow; it only requires showing signed-in state/principal and gating actions.",
+      "evidence": [
+        "frontend/src/components/Auth/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Admin-token based access-control initialization via URL secret parameter",
+      "reason": "BuildRequest specifies Internet Identity as the only authentication method; initializing permissions with a secret token parameter is an additional, unrequested mechanism.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer branding link to caffeine.ai",
+      "reason": "Not requested in BuildRequest requirements or acceptance criteria.",
+      "evidence": [
+        "frontend/src/components/Layout/AppLayout.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Auth/LoginButton.tsx",
+    "frontend/src/components/Auth/ProfileSetupModal.tsx",
+    "frontend/src/components/Layout/AppLayout.tsx",
+    "frontend/src/components/Media/EmptyFeedState.tsx",
+    "frontend/src/components/Media/MediaCard.tsx",
+    "frontend/src/components/Media/MediaFeed.tsx",
+    "frontend/src/components/Media/MediaViewerDialog.tsx",
+    "frontend/src/components/Media/UploadPanel.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCurrentUser.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/GroupFeedPage.tsx",
+    "frontend/src/pages/GroupsPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/utils/download.ts",
+    "frontend/src/utils/errors.ts",
+    "frontend/src/utils/format.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

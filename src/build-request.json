@@ -1,0 +1,198 @@
+{
+  "kind": "build_request",
+  "title": "Group photo & video dump app (shared feed with uploads, joinable groups, downloads)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement authentication with Internet Identity and show the signed-in user state (signed in principal / signed out) in the UI, gating all group and media actions behind sign-in.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create an app where all family members or group of friends can share all their photos and videos like a photo dump memory. It'll be helpful in case of weddings and reunions.",
+          "A simple photo-sharing app where:\n- A group (family or friends) can join\n- Everyone uploads photos and videos\n- All media appears in a shared feed\n- People can view and download the shared memories"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When signed out, the app prompts the user to sign in with Internet Identity before they can create/join groups or upload/view media.",
+        "When signed in, the UI clearly indicates the authenticated state (e.g., shows the user’s principal or a short form)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add backend and UI support for groups: create a group (with name), generate a join code/link, and join an existing group using that code; restrict group visibility to members only.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "A simple photo-sharing app where:\n- A group (family or friends) can join"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A signed-in user can create a group by providing a group name.",
+        "A created group provides a join code (or shareable code string) that another signed-in user can enter to join.",
+        "Users can only access groups they are members of (non-members cannot load the group feed via the UI; backend enforces membership checks)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement media upload (photos and videos) to a group: allow selecting a file, validate allowed types, upload it to the backend, and store metadata (uploader, timestamp, filename, content type, size, group id).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Everyone uploads photos and videos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The upload UI accepts common image/video types (at minimum: image/jpeg, image/png, video/mp4).",
+        "The backend persists uploaded media bytes and associated metadata to the correct group.",
+        "If an unsupported file type is selected, the UI blocks the upload with a clear English error message."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a shared group feed UI that lists all uploaded media for the group in reverse-chronological order and supports viewing media inline (images shown as thumbnails/full view; videos playable).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "All media appears in a shared feed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Opening a group shows a feed of media items ordered newest-first.",
+        "Images render in the feed (thumbnail or scaled view) and can be opened to view larger.",
+        "Videos render with a playable control (or open to a dedicated viewer) and play successfully after fetch.",
+        "The feed shows at least: uploader and upload date/time in English-readable format."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a download action for each media item that allows any group member to download the original file bytes with the correct filename and content type.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "People can view and download the shared memories"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each feed item includes a Download control.",
+        "Downloading returns the original file with a reasonable filename (stored filename or fallback) and correct content type.",
+        "Only group members can download media; backend enforces authorization."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add basic navigation and pages: (1) landing/sign-in, (2) my groups list, (3) group details/feed with upload panel, and ensure all user-facing text is in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "A simple photo-sharing app where:\n- A group (family or friends) can join\n- Everyone uploads photos and videos\n- All media appears in a shared feed\n- People can view and download the shared memories"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate from landing to a groups list after signing in.",
+        "Users can enter a group and return to groups list.",
+        "All visible UI strings are in English."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Define and enforce practical backend limits and error handling for media storage (e.g., maximum upload size, and clear error messages when limits are exceeded), and surface those errors in the UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Everyone uploads photos and videos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend rejects uploads that exceed the configured maximum size and returns a structured error.",
+        "Frontend shows a clear English error message when an upload fails (size/type/auth/unknown).",
+        "Limits are documented in the UI near the upload control (English text)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Choose and apply a coherent visual theme for the app (distinct colors, typography, spacing, and component styling) appropriate for “family/friends shared memories”, and use it consistently across all pages (avoid default-looking scaffolding).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create an app where all family members or group of friends can share all their photos and videos like a photo dump memory. It'll be helpful in case of weddings and reunions."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app has a consistent, intentional design system across landing, groups list, and feed.",
+        "The theme is not primarily blue/purple and is applied consistently to buttons, headers, cards, and background."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add the required generated static images to the frontend as build assets under frontend/public/assets/generated and use them in the UI (e.g., app logo in header/landing and an empty-state illustration when a group has no media).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create an app where all family members or group of friends can share all their photos and videos like a photo dump memory."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist at frontend/public/assets/generated with the exact filenames specified.",
+        "The logo image is visible in the app UI.",
+        "The empty-state illustration is shown when a group feed has zero items."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must be a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or any frontend immutable paths; compose existing UI components instead.",
+    "Use Internet Identity as the only authentication method.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Comments, likes, reactions, or chat on media items.",
+    "Public groups or public browsing without membership.",
+    "External storage/CDN integration for media.",
+    "Advanced media processing (compression, transcoding, face recognition, auto-albums)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Warm scrapbook-style app logo with a simple camera + heart motif, flat vector look, warm palette (logo-scrapbook.dim_512x512.png)",
+      "Cozy empty-state illustration of a photo stack and confetti on a neutral background, flat vector look (empty-feed-illustration.dim_1200x800.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

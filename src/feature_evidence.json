@@ -1,0 +1,205 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-authentication-with-internet-identity-and-show-the-signed-in-user-state-signed-in-principal-signed-out-in-the-ui-gating-all-group-and-media-actions-behind-sign-in",
+      "featureTitle": "Implement authentication with Internet Identity and show the signed-in user state (signed in principal / signed out) in the UI, gating all group and media actions behind sign-in.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Auth/LoginButton.tsx",
+        "frontend/src/components/Auth/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useCurrentUser.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-backend-and-ui-support-for-groups-create-a-group-with-name-generate-a-join-code-link-and-join-an-existing-group-using-that-code-restrict-group-visibility-to-members-only",
+      "featureTitle": "Add backend and UI support for groups: create a group (with name), generate a join code/link, and join an existing group using that code; restrict group visibility to members only.",
+      "files": [
+        "frontend/src/pages/GroupFeedPage.tsx",
+        "frontend/src/pages/GroupsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-media-upload-photos-and-videos-to-a-group-allow-selecting-a-file-validate-allowed-types-upload-it-to-the-backend-and-store-metadata-uploader-timestamp-filename-content-type-size-group-id",
+      "featureTitle": "Implement media upload (photos and videos) to a group: allow selecting a file, validate allowed types, upload it to the backend, and store metadata (uploader, timestamp, filename, content type, size, group id).",
+      "files": [
+        "frontend/src/components/Media/UploadPanel.tsx",
+        "frontend/src/pages/GroupFeedPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-shared-group-feed-ui-that-lists-all-uploaded-media-for-the-group-in-reverse-chronological-order-and-supports-viewing-media-inline-images-shown-as-thumbnails-full-view-videos-playable",
+      "featureTitle": "Create a shared group feed UI that lists all uploaded media for the group in reverse-chronological order and supports viewing media inline (images shown as thumbnails/full view; videos playable).",
+      "files": [
+        "frontend/src/components/Media/MediaFeed.tsx",
+        "frontend/src/components/Media/MediaViewerDialog.tsx",
+        "frontend/src/pages/GroupFeedPage.tsx",
+        "frontend/src/utils/format.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-download-action-for-each-media-item-that-allows-any-group-member-to-download-the-original-file-bytes-with-the-correct-filename-and-content-type",
+      "featureTitle": "Add a download action for each media item that allows any group member to download the original file bytes with the correct filename and content type.",
+      "files": [
+        "frontend/src/components/Media/MediaCard.tsx",
+        "frontend/src/components/Media/MediaFeed.tsx",
+        "frontend/src/utils/download.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-navigation-and-pages-1-landing-sign-in-2-my-groups-list-3-group-details-feed-with-upload-panel-and-ensure-all-user-facing-text-is-in-english",
+      "featureTitle": "Add basic navigation and pages: (1) landing/sign-in, (2) my groups list, (3) group details/feed with upload panel, and ensure all user-facing text is in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/GroupFeedPage.tsx",
+        "frontend/src/pages/GroupsPage.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-enforce-practical-backend-limits-and-error-handling-for-media-storage-e-g-maximum-upload-size-and-clear-error-messages-when-limits-are-exceeded-and-surface-those-errors-in-the-ui",
+      "featureTitle": "Define and enforce practical backend limits and error handling for media storage (e.g., maximum upload size, and clear error messages when limits are exceeded), and surface those errors in the UI.",
+      "files": [
+        "frontend/src/components/Media/UploadPanel.tsx",
+        "frontend/src/utils/errors.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-choose-and-apply-a-coherent-visual-theme-for-the-app-distinct-colors-typography-spacing-and-component-styling-appropriate-for-family-friends-shared-memories-and-use-it-consistently-across-all-pages-avoid-default-looking-scaffolding",
+      "featureTitle": "Choose and apply a coherent visual theme for the app (distinct colors, typography, spacing, and component styling) appropriate for “family/friends shared memories”, and use it consistently across all pages (avoid default-looking scaffolding).",
+      "files": [
+        "frontend/src/components/Layout/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/GroupFeedPage.tsx",
+        "frontend/src/pages/GroupsPage.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-required-generated-static-images-to-the-frontend-as-build-assets-under-frontend-public-assets-generated-and-use-them-in-the-ui-e-g-app-logo-in-header-landing-and-an-empty-state-illustration-when-a-group-has-no-media",
+      "featureTitle": "Add the required generated static images to the frontend as build assets under frontend/public/assets/generated and use them in the UI (e.g., app logo in header/landing and an empty-state illustration when a group has no media).",
+      "files": [
+        "frontend/src/components/Layout/AppLayout.tsx",
+        "frontend/src/components/Media/EmptyFeedState.tsx",
+        "frontend/src/pages/GroupFeedPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

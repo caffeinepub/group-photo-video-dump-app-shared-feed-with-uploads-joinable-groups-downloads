@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component with simple view-based routing (landing, groups, feed) and authentication state management using Internet Identity.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, groups, and media with proper caching and invalidation.",
+  "frontend/src/components/Auth/LoginButton.tsx": "Authentication button component that handles Internet Identity login/logout with query cache clearing on logout.",
+  "frontend/src/components/Auth/ProfileSetupModal.tsx": "Modal dialog that prompts new users to set their display name on first login, preventing flash with proper loading states.",
+  "frontend/src/components/Layout/AppLayout.tsx": "Shared layout wrapper with header (logo, user info, auth button) and footer with attribution.",
+  "frontend/src/pages/LandingPage.tsx": "Landing page with hero section, feature cards, and call-to-action for authenticated users to navigate to groups.",
+  "frontend/src/pages/GroupsPage.tsx": "Groups management page with tabs for creating new groups and joining existing ones, plus a list of user's groups with shareable codes.",
+  "frontend/src/pages/GroupFeedPage.tsx": "Group feed page displaying media items with upload panel and proper authorization error handling.",
+  "frontend/src/components/Media/UploadPanel.tsx": "Media upload component with file type validation, size checks, progress tracking, and clear error messages.",
+  "frontend/src/components/Media/MediaFeed.tsx": "Grid layout component that displays all media items in a group using MediaCard components.",
+  "frontend/src/components/Media/MediaCard.tsx": "Individual media card with thumbnail/preview, metadata display, and download functionality.",
+  "frontend/src/components/Media/MediaViewerDialog.tsx": "Full-screen dialog for viewing images and playing videos with metadata display.",
+  "frontend/src/components/Media/EmptyFeedState.tsx": "Empty state component with illustration shown when a group has no media items.",
+  "frontend/src/utils/download.ts": "Utility function to trigger browser downloads from byte arrays with proper MIME types, fixed to handle Uint8Array type compatibility.",
+  "frontend/src/utils/format.ts": "Utility functions for formatting timestamps and shortening principal IDs for display.",
+  "frontend/src/utils/errors.ts": "Error normalization utility that converts backend errors into user-friendly English messages.",
+  "frontend/src/index.css": "Global styles with warm scrapbook-inspired OKLCH color system (terracotta, amber, warm neutrals) for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom warm color palette, typography, and design tokens matching the scrapbook theme.",
+  "frontend/src/hooks/useCurrentUser.ts": "Custom hook that combines authentication and profile data to provide current user state and display information."
+}
